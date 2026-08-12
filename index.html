@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>מחשבון התפלגות נורמלית - מותאם לאייפון</title>
+    <title>מחשבון התפלגות נורמלית מדויק</title>
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -80,15 +80,15 @@
 <body>
 
 <div class="container">
-    <h1>מחשבון התפלגות נורמלית</h1>
+    <h1>מחשבון התפלגות נורמלית (Z)</h1>
 
     <!-- חלון 1: מציאת P לפי Z -->
     <div class="calc-box">
         <h2>מציאת הסתברות $P(X \le Z)$ לפי ערך $Z$</h2>
         <div class="input-group">
             <label for="z-input">הזן ערך ציון תקן ($Z$):</label>
-            <!-- שימוש ב-inputmode ובאירועים מורחבים עבור תמיכה מלאה ב-iOS -->
-            <input type="text" id="z-input" inputmode="decimal" placeholder="לדוגמה: -0.39" oninput="calculateP()" onkeyup="calculateP()" onchange="calculateP()">
+            <!-- inputmode="text" בשילוב pattern מציג באייפון מקלדת 123 הכוללת מינוס ונקודה -->
+            <input type="text" id="z-input" inputmode="text" pattern="[0-9.-]*" placeholder="לדוגמה: -0.39" oninput="calculateP()" onkeyup="calculateP()" onchange="calculateP()">
         </div>
         <div class="result" id="p-result">ההסתברות $P(X \le Z)$: חכה לקלט...</div>
     </div>
@@ -98,7 +98,7 @@
         <h2>מציאת ערך $Z$ לפי הסתברות מצטברת ($P$)</h2>
         <div class="input-group">
             <label for="p-input">הזן הסתברות ($P$ בין 0 ל-1):</label>
-            <input type="text" id="p-input" inputmode="decimal" placeholder="לדוגמה: 0.3483" oninput="calculateZ()" onkeyup="calculateZ()" onchange="calculateZ()">
+            <input type="text" id="p-input" inputmode="text" pattern="[0-9.]*" placeholder="לדוגמה: 0.3483" oninput="calculateZ()" onkeyup="calculateZ()" onchange="calculateZ()">
         </div>
         <div class="note">* הערך חייב להיות גדול מ-0 וקטן מ-1.</div>
         <div class="result" id="z-result">ערך $Z$ המתאים: חכה לקלט...</div>
@@ -154,7 +154,7 @@
         let zValue = document.getElementById("z-input").value.trim();
         let resultDiv = document.getElementById("p-result");
         
-        if (zValue === "" || isNaN(zValue)) {
+        if (zValue === "" || isNaN(zValue) || zValue === "-") {
             resultDiv.innerHTML = "ההסתברות $P(X \\le Z)$: חכה לקלט...";
             return;
         }
